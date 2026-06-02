@@ -2,8 +2,10 @@ import React from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { CartProvider } from './contexts/CartContext';
+import { WishlistProvider } from './contexts/WishlistContext';
 import Navbar from './components/Navbar';
 import SideCart from './components/SideCart';
+import SideWishlist from './components/SideWishlist';
 import AdminRoute from './components/AdminRoute';
 import Home from './pages/Home';
 import Products from './pages/Products';
@@ -71,41 +73,44 @@ function App() {
     <ErrorBoundary>
       <AuthProvider>
         <CartProvider>
-          <div className="App">
-            {!shouldHideNavbar && <Navbar />}
-            {!shouldHideNavbar && <SideCart />}
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/products" element={<Products />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/product/:id" element={<ProductDetail />} />
-              <Route path="/track" element={<TrackOrder />} />  {/* ✅ matches navbar */}
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
-              <Route path="/admin-login" element={<AdminLogin />} />
-              <Route path="/checkout" element={<Checkout />} />
-              <Route path="/my-orders" element={<MyOrders />} />
-              <Route path="/faq" element={<FAQ />} />
-              <Route path="/return-policy" element={<ReturnPolicy />} />
-              <Route path="/order-success" element={<OrderSuccess />} />
-              <Route path="/admin/invoice/:id" element={<AdminRoute><AdminInvoice /></AdminRoute>} />
-              <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>}>
-                <Route index element={<AdminOverview />} />
-                <Route path="products" element={<AdminProducts />} />
-                <Route path="categories" element={<AdminCategories />} />
-                <Route path="orders" element={<AdminOrders />} />
-                <Route path="users" element={<AdminUsers />} />
-                <Route path="reviews" element={<AdminReviews />} />
-                <Route path="retention" element={<AdminRetention />} />
-                <Route path="subscribers" element={<AdminSubscribers />} />
-                <Route path="hero" element={<AdminHero />} />
-                <Route path="faqs" element={<AdminFAQs />} />
-                <Route path="contacts" element={<AdminContacts />} />
-                <Route path="return-policy" element={<AdminReturnPolicy />} />
-              </Route>
-              <Route path="*" element={<Navigate to="/" />} />
-            </Routes>
-          </div>
+          <WishlistProvider>
+            <div className="App">
+              {!shouldHideNavbar && <Navbar />}
+              {!shouldHideNavbar && <SideCart />}
+              {!shouldHideNavbar && <SideWishlist />}
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/products" element={<Products />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/product/:id" element={<ProductDetail />} />
+                <Route path="/track" element={<TrackOrder />} />  {/* ✅ matches navbar */}
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/admin-login" element={<AdminLogin />} />
+                <Route path="/checkout" element={<Checkout />} />
+                <Route path="/my-orders" element={<MyOrders />} />
+                <Route path="/faq" element={<FAQ />} />
+                <Route path="/return-policy" element={<ReturnPolicy />} />
+                <Route path="/order-success" element={<OrderSuccess />} />
+                <Route path="/admin/invoice/:id" element={<AdminRoute><AdminInvoice /></AdminRoute>} />
+                <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>}>
+                  <Route index element={<AdminOverview />} />
+                  <Route path="products" element={<AdminProducts />} />
+                  <Route path="categories" element={<AdminCategories />} />
+                  <Route path="orders" element={<AdminOrders />} />
+                  <Route path="users" element={<AdminUsers />} />
+                  <Route path="reviews" element={<AdminReviews />} />
+                  <Route path="retention" element={<AdminRetention />} />
+                  <Route path="subscribers" element={<AdminSubscribers />} />
+                  <Route path="hero" element={<AdminHero />} />
+                  <Route path="faqs" element={<AdminFAQs />} />
+                  <Route path="contacts" element={<AdminContacts />} />
+                  <Route path="return-policy" element={<AdminReturnPolicy />} />
+                </Route>
+                <Route path="*" element={<Navigate to="/" />} />
+              </Routes>
+            </div>
+          </WishlistProvider>
         </CartProvider>
       </AuthProvider>
     </ErrorBoundary>

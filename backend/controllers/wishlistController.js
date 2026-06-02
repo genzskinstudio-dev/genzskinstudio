@@ -1,7 +1,10 @@
 import Wishlist from '../models/Wishlist.js';
 export const getWishlist = async (req, res) => {
   const items = await Wishlist.find({ user: req.user.id }).populate('product');
-  res.json(items.map(i => i.product._id.toString()));
+  if (req.query.populate === 'true') {
+    return res.json(items.map(i => i.product).filter(Boolean));
+  }
+  res.json(items.map(i => i.product ? i.product._id.toString() : null).filter(Boolean));
 };
 export const addToWishlist = async (req, res) => {
   const { productId } = req.body;

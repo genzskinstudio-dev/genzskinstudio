@@ -4,6 +4,7 @@ import { Container, Row, Col, Modal } from 'react-bootstrap';
 import { Helmet } from 'react-helmet-async';
 import api from '../services/api';
 import { useCart } from '../contexts/CartContext';
+import { useWishlist } from '../contexts/WishlistContext';
 import SideCart from '../components/SideCart';
 import Footer from "../components/Footer";
 import { motion, useInView } from 'framer-motion';
@@ -29,6 +30,7 @@ const Reveal = ({ children, delay = 0, y = 30, style = {}, className = '' }) => 
 const Home = () => {
   const navigate = useNavigate();
   const { addToCart } = useCart();
+  const { toggleWishlist, isInWishlist } = useWishlist();
 
   const [allProducts, setAllProducts] = useState([]);
   const [featuredProducts, setFeaturedProducts] = useState([]);
@@ -38,7 +40,6 @@ const Home = () => {
   const [activeCategory, setActiveCategory] = useState('all');
   const [viewMode, setViewMode] = useState('all');
   const [priceSort, setPriceSort] = useState('none');
-  const [wishlistIds, setWishlistIds] = useState([]);
   const [heroData, setHeroData] = useState(null);
 
   /* ─── Quick View State ─── */
@@ -118,19 +119,6 @@ const Home = () => {
     const raw = product.images?.[index] || product.image || product.images?.[0];
     return getImageUrl({ image: raw });
   };
-
-  useEffect(() => {
-    const fetchWishlist = async () => {
-      try {
-        const token = localStorage.getItem('token');
-        if (token) {
-          const res = await api.get('/wishlist', { headers: { Authorization: `Bearer ${token}` } });
-          setWishlistIds(res.data);
-        }
-      } catch (err) { console.error('Wishlist fetch error:', err); }
-    };
-    fetchWishlist();
-  }, []);
 
   useEffect(() => {
     fetchData();
@@ -213,20 +201,7 @@ const Home = () => {
     startAutoSlide();
   };
 
-  const toggleWishlist = async (productId) => {
-    try {
-      const token = localStorage.getItem('token');
-      if (!token) { alert('Please login to use wishlist'); return; }
-      const isInWishlist = wishlistIds.includes(productId);
-      if (isInWishlist) {
-        await api.delete(`/wishlist/${productId}`, { headers: { Authorization: `Bearer ${token}` } });
-        setWishlistIds(prev => prev.filter(id => id !== productId));
-      } else {
-        await api.post('/wishlist', { productId }, { headers: { Authorization: `Bearer ${token}` } });
-        setWishlistIds(prev => [...prev, productId]);
-      }
-    } catch (err) { console.error('Wishlist error:', err); }
-  };
+
 
   const currentProducts = useMemo(() => {
     if (viewMode === 'newArrivals') return newArrivals;
@@ -337,19 +312,19 @@ const Home = () => {
         @media (max-width:768px)  { .ref-card-grid { grid-template-columns: repeat(2,1fr); gap: 12px; } }
         @media (max-width:480px)  { .ref-card-grid { grid-template-columns: 1fr; } }
 
-        .ref-card { background:#fff; border-radius:16px; border:1px solid #eee; overflow:hidden; transition:all 0.3s cubic-bezier(0.16, 1, 0.3, 1); position:relative; }
+        .ref-card { background:#fff; border-radius:16px; border:1px solid #eee; overflow:hidden; transition:all 0.3s cubic-bezier(0.16, 1, 0.3, 1); position:relative; height:100%; display:flex; flex-direction:column; }
         .ref-card:hover { border-color:#0f0f0f; box-shadow:6px 6px 0px #0f0f0f, 0 12px 30px rgba(0, 0, 0, 0.05); transform:translateY(-6px); }
         .ref-card-tag { position:absolute; top:12px; right:12px; background:#fff; border:1px solid #e0e0e0; padding:4px 12px; border-radius:20px; font-size:0.7rem; font-weight:600; color:#666; z-index:2; letter-spacing:0.02em; }
-        .ref-card-img-wrap { width:100%; height:200px; display:flex; align-items:center; justify-content:center; background:#fafafa; padding:20px; position:relative; overflow:hidden; }
-        .ref-card-img-wrap img { max-width:100%; max-height:100%; object-fit:contain; transition:transform 0.4s ease, opacity 0.25s ease; }
-        .ref-card-img-hover { position:absolute; inset:20px; margin:auto; opacity:0; }
+        .ref-card-img-wrap { width:100%; height:180px; display:block; background:#fafafa; padding:0; position:relative; overflow:hidden; }
+        .ref-card-img-wrap img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s ease, opacity 0.25s ease; }
+        .ref-card-img-hover { position:absolute; inset:0; opacity:0; }
         .ref-card:hover .ref-card-img-wrap img { transform:scale(1.05); }
         .ref-card:hover .ref-card-img-hover { opacity:1; }
-        .ref-card-body { padding:16px 16px 20px; }
-        .ref-card-name { font-size:0.95rem; font-weight:700; color:#111; margin-bottom:8px; line-height:1.3; }
+        .ref-card-body { padding:16px; flex-grow:1; display:flex; flex-direction:column; }
+        .ref-card-name { font-size:0.9rem; font-weight:700; color:#111; margin-bottom:8px; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; height:2.8em; }
         .ref-card-meta { display:flex; align-items:center; gap:8px; margin-bottom:12px; }
         .ref-card-price { font-size:1.1rem; font-weight:800; color:#111; margin-bottom:14px; }
-        .ref-card-actions { display:flex; gap:8px; align-items:center; }
+        .ref-card-actions { margin-top:auto; display:flex; gap:8px; align-items:center; }
         .ref-btn-cart { flex:1; padding:8px 14px; border-radius:30px; border:1.5px solid #0f0f0f; background:transparent; color:#0f0f0f; font-size:0.75rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; cursor:pointer; transition:all 0.2s ease; text-align:center; }
         .ref-btn-cart:hover { background:rgba(15,15,15,0.05); transform:scale(1.03); }
         .ref-btn-buy  { flex:1; padding:8px 14px; border-radius:30px; border:none; background:#0f0f0f; color:#fff; font-size:0.75rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; cursor:pointer; transition:all 0.2s ease; text-align:center; }
@@ -376,7 +351,7 @@ const Home = () => {
         .ref-wishlist-btn.active { background:#fff0f0; border-color:#ff4444; color:#ff4444; opacity:1; }
         .ref-section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
         .ref-section-header > button.btn-dark { display:none; }
-        .ref-section-title { font-size:1.3rem; font-weight:800; color:#111; }
+        .ref-section-title { font-size:1.3rem; font-weight:600; color:#111; }
         .ref-section-count { font-size:0.8rem; color:#888; font-weight:500; }
         .ref-empty { text-align:center; padding:60px 20px; background:#fafafa; border:1px dashed #ddd; border-radius:16px; grid-column:1/-1; }
         .ref-empty-icon { font-size:2rem; margin-bottom:12px; }
@@ -851,6 +826,13 @@ const Home = () => {
         .pin-scroll::-webkit-scrollbar-track { background:#eee; border-radius:2px; }
         .pin-scroll::-webkit-scrollbar-thumb { background:#ccc; border-radius:2px; }
         .pin-scroll-item { scroll-snap-align:start; flex:0 0 260px; animation:scaleIn 0.6s cubic-bezier(0.16,1,0.3,1) both; }
+        @media (max-width:768px) {
+          .pin-scroll {
+            padding: 0 10px 12px 10px;
+            margin-left: -10px;
+            margin-right: -10px;
+          }
+        }
 
         body { background:#ffffff !important; color:#000; }
 
@@ -873,18 +855,18 @@ const Home = () => {
           .cta-submit { width:100%; text-align:center; }
           .testimonials-section, .about-section { padding:64px 0; }
 
-          .ref-cat-list { display:flex !important; gap:8px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:8px; margin-bottom:16px; scrollbar-width:none; }
+          .ref-cat-list { display:flex !important; gap:8px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding: 0 10px 8px 10px; margin-left: -10px; margin-right: -10px; margin-bottom:16px; scrollbar-width:none; }
           .ref-cat-list::-webkit-scrollbar { display:none; }
           .ref-cat-item { flex:0 0 auto; margin-bottom:0 !important; padding:6px 14px !important; background:#f5f5f5; border-radius:20px !important; font-size:0.8rem; }
           .ref-cat-item .cat-arrow { display:none !important; }
-          .ref-filter-list { display:flex !important; gap:8px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:8px; margin-bottom:16px; scrollbar-width:none; }
+          .ref-filter-list { display:flex !important; gap:8px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding: 0 10px 8px 10px; margin-left: -10px; margin-right: -10px; margin-bottom:16px; scrollbar-width:none; }
           .ref-filter-list::-webkit-scrollbar { display:none; }
           .ref-filter-item { flex:0 0 auto; margin-bottom:0 !important; padding:6px 14px !important; background:#f5f5f5; border-radius:20px !important; font-size:0.8rem; }
           .ref-filter-item .filter-arrow { display:none !important; }
         }
         @media (max-width:480px) {
           .ref-card-grid { grid-template-columns:repeat(2,1fr); gap:10px; }
-          .ref-card-img-wrap { height:130px; padding:10px; }
+          .ref-card-img-wrap { height:130px; padding:0; }
           .ref-card-name { font-size:0.8rem !important; }
           .ref-card-price { font-size:0.95rem !important; }
           .ref-btn-cart, .ref-btn-buy { font-size:0.7rem !important; padding:8px 10px !important; }
@@ -1009,8 +991,8 @@ const Home = () => {
                       <Reveal key={product._id} delay={0.04 + i * 0.05} y={20}>
                         <div className="ref-card">
                           {product.stock === 0 && <div className="stock-badge">Out of Stock</div>}
-                          <button className={`ref-wishlist-btn ${wishlistIds.includes(product._id) ? 'active' : ''}`} onClick={() => toggleWishlist(product._id)}>
-                            {wishlistIds.includes(product._id) ? '❤️' : '🤍'}
+                          <button className={`ref-wishlist-btn ${isInWishlist(product._id) ? 'active' : ''}`} onClick={() => toggleWishlist(product)}>
+                            {isInWishlist(product._id) ? '❤️' : '🤍'}
                           </button>
                           <div className="ref-card-img-wrap">
                             <img src={getProductImageUrl(product, 0)} alt={product.name} loading="lazy" onError={(e) => { e.target.src = 'https://via.placeholder.com/300x200?text=No+Image'; }} />
@@ -1053,7 +1035,7 @@ const Home = () => {
         <Container>
           <Reveal>
             <div className="ref-section-header">
-              <h5 className="ref-section-title">Explore our recommendations</h5>
+              <h5 className="ref-section-title">Explore Our Recommendations</h5>
               <Link to="/products" className="btn btn-dark text-white text-decoration-none" style={{ width:'100px', padding:'3px 5px' }}>View all</Link>
               <button className="btn btn-dark text-white" style={{ width:'100px', padding:'3px 5px' }}>View all ›</button>
             </div>
@@ -1067,8 +1049,8 @@ const Home = () => {
                 <div key={product._id} className="pin-scroll-item" style={{ animationDelay: `${0.1 + i * 0.08}s` }}>
                   <div className="ref-card">
                     {product.stock === 0 && <div className="stock-badge">Out of Stock</div>}
-                    <button className={`ref-wishlist-btn ${wishlistIds.includes(product._id) ? 'active' : ''}`} onClick={() => toggleWishlist(product._id)}>
-                      {wishlistIds.includes(product._id) ? '❤️' : '🤍'}
+                    <button className={`ref-wishlist-btn ${isInWishlist(product._id) ? 'active' : ''}`} onClick={() => toggleWishlist(product)}>
+                      {isInWishlist(product._id) ? '❤️' : '🤍'}
                     </button>
                     <div className="ref-card-img-wrap" style={{ height:'160px' }}>
                       <img src={getProductImageUrl(product, 0)} alt={product.name} loading="lazy" onError={(e) => { e.target.src = 'https://via.placeholder.com/300x200?text=No+Image'; }} />

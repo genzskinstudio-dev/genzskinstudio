@@ -4,12 +4,14 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Navbar as BsNavbar, Nav, Container, Button } from 'react-bootstrap';
 import { useAuth } from '../contexts/AuthContext';
 import { useCart } from '../contexts/CartContext';
+import { useWishlist } from '../contexts/WishlistContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../services/api';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
   const { getCartCount, setCartOpen } = useCart();
+  const { wishlistItems, setWishlistOpen } = useWishlist();
   const navigate = useNavigate();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [categories, setCategories] = useState([]);
@@ -81,14 +83,33 @@ const Navbar = () => {
 
         /* Brand */
         .gz-brand {
-          font-family: 'Bebas Neue', sans-serif;
-          font-size: 1.55rem;
-          letter-spacing: 0.06em;
           text-decoration: none !important;
-          transition: color 0.4s ease;
-          color: #131212 !important;
+          display: flex;
+          align-items: center;
         }
-        .gz-nav.scrolled .gz-brand { color: #fff !important; }
+        .gz-logo {
+          height: 30px;
+          width: auto;
+          object-fit: contain;
+          transition: height 0.3s ease, filter 0.3s ease;
+        }
+        .gz-nav.scrolled .gz-logo {
+          height: 26px;
+          filter: invert(1);
+        }
+        @media (min-width: 992px) {
+          .gz-logo {
+            height: 38px;
+          }
+          .gz-nav.scrolled .gz-logo {
+            height: 32px;
+          }
+        }
+        .gz-logo-drawer {
+          height: 38px;
+          width: auto;
+          object-fit: contain;
+        }
 
         /* Nav links - base dark */
         .gz-nav-link {
@@ -421,7 +442,7 @@ const Navbar = () => {
       <BsNavbar className="gz-nav py-3 top">
         <Container>
           <BsNavbar.Brand as={Link} to="/" className="gz-brand">
-            GenZ <span style={{ fontFamily: 'DM Sans, sans-serif', fontWeight: 300, textTransform: 'lowercase', fontSize: '1.1rem', letterSpacing: '0.02em' }}>Studio</span>
+            <img src="/LOGO.jpg" alt="GenZ Studio" className="gz-logo" />
           </BsNavbar.Brand>
 
           {/* Desktop Nav */}
@@ -444,6 +465,17 @@ const Navbar = () => {
                 <Link to="/login" className="gz-login-btn">Login</Link>
               )}
 
+              <button onClick={() => setWishlistOpen(true)} className="gz-cart-btn me-2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                {wishlistItems.length > 0 && (
+                  <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style={{ fontSize: '0.58rem' }}>
+                    {wishlistItems.length}
+                  </span>
+                )}
+              </button>
+
               <button onClick={() => setCartOpen(true)} className="gz-cart-btn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
@@ -461,6 +493,17 @@ const Navbar = () => {
 
           {/* Mobile Right Bar */}
           <div className="d-flex align-items-center gap-2 d-lg-none ms-auto">
+            <button onClick={() => setWishlistOpen(true)} className="gz-cart-btn" style={{ width: '36px', height: '36px' }}>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+              {wishlistItems.length > 0 && (
+                <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style={{ fontSize: '0.55rem', padding: '0.25em 0.4em' }}>
+                  {wishlistItems.length}
+                </span>
+              )}
+            </button>
+
             <button onClick={() => setCartOpen(true)} className="gz-cart-btn" style={{ width: '36px', height: '36px' }}>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
@@ -499,8 +542,8 @@ const Navbar = () => {
               transition={{ type: 'spring', damping: 26, stiffness: 220 }}
             >
               <div className="gz-drawer-header">
-                <Link to="/" className="gz-drawer-brand" onClick={closeDrawer}>
-                  GenZ <span style={{ fontFamily: 'DM Sans', fontWeight: 300, textTransform: 'lowercase', fontSize: '1.1rem' }}>Studio</span>
+                <Link to="/" className="gz-drawer-brand d-flex align-items-center" onClick={closeDrawer}>
+                  <img src="/LOGO.jpg" alt="GenZ Studio" className="gz-logo-drawer" />
                 </Link>
                 <button className="gz-drawer-close" onClick={closeDrawer}>
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
