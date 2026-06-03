@@ -7,6 +7,7 @@ import { useCart } from '../contexts/CartContext';
 import { useWishlist } from '../contexts/WishlistContext';
 import SideCart from '../components/SideCart';
 import Footer from "../components/Footer";
+import ProductSearch from '../components/ProductSearch';
 import { motion, useInView } from 'framer-motion';
 
 /* ─── Scroll-reveal wrapper (replaces plain CSS anim-fade-up) ─── */
@@ -606,6 +607,49 @@ const Home = () => {
         .hero-scroll-hint { position:absolute; bottom:40px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; color:rgba(255,255,255,0.3); font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; animation:float 2.5s ease-in-out infinite; }
         .hero-scroll-hint .line { width:1px; height:40px; background:linear-gradient(to bottom,rgba(255,255,255,0.4),transparent); }
         .hero-side-text { position:absolute; right:40px; top:50%; transform:translateY(-50%) rotate(90deg); font-size:0.6rem; letter-spacing:0.3em; text-transform:uppercase; color:rgba(255,255,255,0.2); white-space:nowrap; }
+        .gz-hero-search {
+          display: flex;
+          align-items: center;
+          gap: 0;
+          max-width: 420px;
+          margin-top: 20px;
+          background: rgba(255,255,255,0.1);
+          border: 1px solid rgba(255,255,255,0.25);
+          border-radius: 100px;
+          padding: 5px 5px 5px 18px;
+          backdrop-filter: blur(8px);
+        }
+        .gz-hero-search:focus-within {
+          border-color: rgba(255,255,255,0.5);
+          background: rgba(255,255,255,0.15);
+        }
+        .gz-hero-search-input {
+          flex: 1;
+          border: none;
+          background: transparent;
+          outline: none;
+          font-family: 'DM Sans', sans-serif;
+          font-size: 0.9rem;
+          color: #fff;
+          min-width: 0;
+          padding: 10px 12px;
+        }
+        .gz-hero-search-input::placeholder { color: rgba(255,255,255,0.45); }
+        .gz-hero-search-btn {
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          border: none;
+          background: #fff;
+          color: #000;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          flex-shrink: 0;
+          transition: transform 0.2s, background 0.2s;
+        }
+        .gz-hero-search-btn:hover { transform: scale(1.05); background: #f0f0f0; }
         @keyframes lineGrow { from { width:0; } to { width:100%; } }
         @keyframes float { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-8px)} }
 
@@ -857,7 +901,7 @@ const Home = () => {
 
           .ref-cat-list { display:flex !important; gap:8px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding: 0 10px 8px 10px; margin-left: -10px; margin-right: -10px; margin-bottom:16px; scrollbar-width:none; }
           .ref-cat-list::-webkit-scrollbar { display:none; }
-          .ref-cat-item { flex:0 0 auto; margin-bottom:0 !important; padding:6px 14px !important; background:#f5f5f5; border-radius:20px !important; font-size:0.8rem; }
+          .ref-cat-item { flex:0 0 auto; margin-bottom:0 !important; padding:6px 14px !important; background:#f5f5f5; border-radius:20px !important; font-size:0.95rem; font-weight:600; }
           .ref-cat-item .cat-arrow { display:none !important; }
           .ref-filter-list { display:flex !important; gap:8px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding: 0 10px 8px 10px; margin-left: -10px; margin-right: -10px; margin-bottom:16px; scrollbar-width:none; }
           .ref-filter-list::-webkit-scrollbar { display:none; }
@@ -892,6 +936,7 @@ const Home = () => {
               <p style={{ animationDelay: '0.6s', color: 'rgba(255,255,255,0.45)', maxWidth: '400px', fontSize: '1rem', lineHeight: 1.7 }}>
                 {heroData?.subtitle || 'Clean beauty curated for the next generation. No fluff. No toxins. Just results.'}
               </p>
+              <ProductSearch variant="hero" placeholder="Search serums, cleansers, moisturizers..." />
               <div style={{ animationDelay: '0.8s', marginTop: '24px' }}>
                 <button className="hero-btn" onClick={() => document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth' })}>
                   <span>{heroData?.buttonText || 'Shop Now'}</span>

@@ -3,12 +3,19 @@ import { sendProductReleaseCampaign } from './newsletterController.js';
 
 export const getProducts = async (req, res) => {
   try {
-    const { category, featured, newArrival } = req.query;
+    const { category, featured, newArrival, search } = req.query;
     let query = {};
     
     if (category) query.category = category;
     if (featured === 'true') query.featured = true;
     if (newArrival === 'true') query.newArrival = true;
+    if (search && search.trim()) {
+      const term = search.trim();
+      query.$or = [
+        { name: { $regex: term, $options: 'i' } },
+        { description: { $regex: term, $options: 'i' } },
+      ];
+    }
     
     const products = await Product.find(query).populate('category');
     res.json(products);

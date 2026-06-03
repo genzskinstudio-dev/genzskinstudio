@@ -3,33 +3,42 @@ import { Container } from 'react-bootstrap';
 import { Helmet } from 'react-helmet-async';
 import { useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
+import ProductSearch from '../components/ProductSearch';
 import api from '../services/api';
 import Footer from "../components/Footer";
 
 const Products = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedCategory = searchParams.get('category') || '';
+  const searchQuery = searchParams.get('search') || '';
   const [products, setProducts] = useState([]);
-  const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchData();
-  }, [selectedCategory]);
+  }, [selectedCategory, searchQuery]);
 
   const fetchData = async () => {
+    setLoading(true);
     try {
-      const [productsRes, categoriesRes] = await Promise.all([
-        api.get(`/products${selectedCategory ? `?category=${selectedCategory}` : ''}`),
-        api.get('/categories'),
-      ]);
-      setProducts(productsRes.data);
-      setCategories(categoriesRes.data);
+      const params = new URLSearchParams();
+      if (selectedCategory) params.set('category', selectedCategory);
+      if (searchQuery.trim()) params.set('search', searchQuery.trim());
+      const queryString = params.toString() ? `?${params.toString()}` : '';
+      const { data } = await api.get(`/products${queryString}`);
+      setProducts(data);
     } catch (error) {
       console.error('Error fetching products:', error);
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleSearch = (q) => {
+    const next = {};
+    if (selectedCategory) next.category = selectedCategory;
+    if (q.trim()) next.search = q.trim();
+    setSearchParams(next);
   };
 
   if (loading) return (
@@ -446,11 +455,85 @@ const Products = () => {
           40% { transform:scale(1); opacity:1; }
         }
 
+        .gz-page-search {
+          display: flex;
+          align-items: center;
+          gap: 0;
+          background: var(--white);
+          border: 1px solid var(--rule);
+          border-radius: 100px;
+          padding: 4px 4px 4px 16px;
+          flex: 1;
+          min-width: 200px;
+          max-width: 420px;
+        }
+        .gz-page-search:focus-within { border-color: var(--ink); }
+        .gz-page-search-icon {
+          display: flex;
+          color: var(--ink-faint);
+          flex-shrink: 0;
+        }
+        .gz-page-search-input {
+          flex: 1;
+          border: none;
+          background: transparent;
+          outline: none;
+          font-family: 'DM Sans', sans-serif;
+          font-size: 0.85rem;
+          color: var(--ink);
+          min-width: 0;
+          padding: 8px 10px;
+        }
+        .gz-page-search-clear {
+          border: none;
+          background: none;
+          color: var(--ink-faint);
+          font-size: 1.2rem;
+          line-height: 1;
+          cursor: pointer;
+          padding: 0 6px;
+        }
+        .gz-page-search-btn {
+          border: none;
+          background: var(--ink);
+          color: #fff;
+          border-radius: 100px;
+          padding: 8px 18px;
+          font-family: 'DM Sans', sans-serif;
+          font-size: 0.72rem;
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          cursor: pointer;
+          flex-shrink: 0;
+          transition: background 0.2s;
+        }
+        .gz-page-search-btn:hover { background: #333; }
+        .pp-search-row {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          flex-wrap: wrap;
+          margin-bottom: 20px;
+          padding-bottom: 20px;
+          border-bottom: 1px solid var(--rule);
+        }
+        .pp-search-label {
+          font-size: 0.68rem;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          color: var(--ink-faint);
+          font-weight: 600;
+          flex-shrink: 0;
+        }
+
         @media (max-width: 768px) {
           .pp-filter-right { display: none; }
           .pp-newsletter { padding: 36px 20px; }
           .pp-newsletter-input { width: 100%; }
           .pp-newsletter-btn { width: 100%; }
+          .gz-page-search { max-width: 100%; }
+          .pp-search-row { flex-direction: column; align-items: stretch; }
         }
       `}</style>
 
@@ -469,7 +552,9 @@ const Products = () => {
               <span /><em>clean · effective · new generation</em><span />
             </div>
             <p className="pp-subtitle">
-              Every formula is dermatologist-tested and crafted without compromise — because your skin deserves better.
+              {searchQuery
+                ? `Showing results for "${searchQuery}"`
+                : 'Every formula is dermatologist-tested and crafted without compromise — because your skin deserves better.'}
             </p>
           </div>
         </div>
@@ -491,26 +576,16 @@ const Products = () => {
 
         <Container>
 
-          {/* FILTER */}
+          {/* SEARCH + FILTER */}
           <div className="pp-filter-section">
-            <div className="pp-filter-inner">
-              <div className="pp-filter-meta">Category</div>
-              <div className="pp-pills">
-                <button
-                  className={`pp-pill ${selectedCategory === '' ? 'active' : ''}`}
-                  onClick={() => setSearchParams({})}
-                >All</button>
-                {categories.map(cat => (
-                  <button
-                    key={cat._id}
-                    className={`pp-pill ${selectedCategory === cat._id ? 'active' : ''}`}
-                    onClick={() => setSearchParams({ category: cat._id })}
-                  >{cat.name}</button>
-                ))}
-              </div>
-              <div className="pp-filter-right">
-                <strong>{products.length}</strong> product{products.length !== 1 ? 's' : ''}
-              </div>
+            <div className="pp-search-row">
+              <span className="pp-search-label">Search</span>
+              <ProductSearch
+                variant="page"
+                defaultValue={searchQuery}
+                onSearch={handleSearch}
+                placeholder="Search by product name..."
+              />
             </div>
           </div>
 
@@ -537,9 +612,7 @@ const Products = () => {
             {/* GRID LABEL */}
             <div className="pp-grid-label">
               <span className="pp-grid-label-text">
-                {selectedCategory
-                  ? (categories.find(c => c._id === selectedCategory)?.name || 'RESULTS').toUpperCase()
-                  : 'ALL PRODUCTS'}
+                {searchQuery ? `SEARCH: ${searchQuery.toUpperCase()}` : 'ALL PRODUCTS'}
               </span>
               <span className="pp-grid-label-line" />
               <span className="pp-grid-label-count">{products.length} ITEMS</span>
@@ -559,7 +632,11 @@ const Products = () => {
               {products.length === 0 && (
                 <div className="pp-empty">
                   <span className="pp-empty-icon">🌿</span>
-                  <p className="pp-empty-text">No products found in this category</p>
+                  <p className="pp-empty-text">
+                    {searchQuery
+                      ? `No products found for "${searchQuery}"`
+                      : 'No products found'}
+                  </p>
                 </div>
               )}
             </div>

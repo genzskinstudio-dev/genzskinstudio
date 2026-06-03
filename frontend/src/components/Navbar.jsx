@@ -7,6 +7,7 @@ import { useCart } from '../contexts/CartContext';
 import { useWishlist } from '../contexts/WishlistContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../services/api';
+import ProductSearch from './ProductSearch';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
@@ -123,14 +124,30 @@ const Navbar = () => {
           transition: color 0.4s ease;
           color: rgba(0, 0, 0, 0.75) !important;
         }
-@media (max-width: 576px) {
-  .gz-nav-link {
-    font-size: 0.85rem;
-  }
-  .gz-drawer-link {
-    font-size: 0.85rem;
-  }
-}
+@media (max-width: 992px) {
+          .gz-drawer-link {
+            font-size: 0.92rem;
+            letter-spacing: 0.07em;
+            padding: 4px 0;
+          }
+          .gz-drawer-links {
+            gap: 12px;
+            margin-bottom: 20px;
+          }
+          .gz-drawer-section-title {
+            font-size: 0.72rem;
+            margin-bottom: 12px;
+          }
+          .gz-drawer-cat-item {
+            font-size: 1.02rem;
+            font-weight: 600;
+            padding: 8px 0;
+            color: #333;
+          }
+          .gz-drawer-categories {
+            gap: 10px;
+          }
+        }
         .gz-nav.top .gz-nav-link {
           color: rgba(0, 0, 0, 0.85) !important;
         }
@@ -434,12 +451,120 @@ const Navbar = () => {
           border-top: 1px solid #eee;
         }
 
+        /* Product search */
+        .gz-nav-search {
+          display: flex;
+          align-items: center;
+          gap: 0;
+          background: rgba(0,0,0,0.05);
+          border: 1px solid rgba(0,0,0,0.12);
+          border-radius: 100px;
+          padding: 4px 4px 4px 14px;
+          min-width: 180px;
+          max-width: 240px;
+          transition: border-color 0.3s, background 0.3s;
+        }
+        .gz-nav-search:focus-within {
+          border-color: rgba(0,0,0,0.35);
+          background: #fff;
+        }
+        .gz-nav.scrolled .gz-nav-search {
+          background: rgba(255,255,255,0.08);
+          border-color: rgba(255,255,255,0.2);
+        }
+        .gz-nav.scrolled .gz-nav-search:focus-within {
+          border-color: rgba(255,255,255,0.45);
+          background: rgba(255,255,255,0.12);
+        }
+        .gz-nav-search-icon {
+          display: flex;
+          color: rgba(0,0,0,0.45);
+          flex-shrink: 0;
+        }
+        .gz-nav.scrolled .gz-nav-search-icon { color: rgba(255,255,255,0.5); }
+        .gz-nav-search-input {
+          flex: 1;
+          border: none;
+          background: transparent;
+          outline: none;
+          font-family: 'DM Sans', sans-serif;
+          font-size: 0.78rem;
+          color: #111;
+          min-width: 0;
+          padding: 6px 8px;
+        }
+        .gz-nav.scrolled .gz-nav-search-input {
+          color: #fff;
+        }
+        .gz-nav.scrolled .gz-nav-search-input::placeholder {
+          color: rgba(255,255,255,0.45);
+        }
+        .gz-nav-search-input::placeholder { color: rgba(0,0,0,0.4); }
+        .gz-nav-search-btn {
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          border: none;
+          background: #111;
+          color: #fff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          flex-shrink: 0;
+          transition: background 0.2s, transform 0.2s;
+        }
+        .gz-nav-search-btn:hover { transform: scale(1.05); }
+        .gz-nav.scrolled .gz-nav-search-btn {
+          background: #fff;
+          color: #111;
+        }
+        .gz-drawer-search {
+          display: flex;
+          align-items: center;
+          gap: 0;
+          background: #f5f5f5;
+          border: 1px solid #e8e8e8;
+          border-radius: 100px;
+          padding: 4px 4px 4px 14px;
+          margin-bottom: 24px;
+        }
+        .gz-drawer-search-icon {
+          display: flex;
+          color: #888;
+          flex-shrink: 0;
+        }
+        .gz-drawer-search-input {
+          flex: 1;
+          border: none;
+          background: transparent;
+          outline: none;
+          font-family: 'DM Sans', sans-serif;
+          font-size: 0.88rem;
+          color: #111;
+          min-width: 0;
+          padding: 8px;
+        }
+        .gz-drawer-search-btn {
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          border: none;
+          background: #111;
+          color: #fff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          flex-shrink: 0;
+        }
+
         /* Push body down so content not hidden behind fixed navbar */
         body { padding-top: 68px; }
         @media (max-width: 992px) { body { padding-top: 62px; } }
       `}</style>
 
-      <BsNavbar className="gz-nav py-3 top">
+      <BsNavbar className={`gz-nav py-3 ${scrolled ? 'scrolled' : 'top'}`}>
         <Container>
           <BsNavbar.Brand as={Link} to="/" className="gz-brand">
             <img src="/LOGO.jpg" alt="GenZ Studio" className="gz-logo" />
@@ -447,6 +572,7 @@ const Navbar = () => {
 
           {/* Desktop Nav */}
           <Nav className="ms-auto align-items-center gap-1 d-none d-lg-flex">
+            <ProductSearch variant="navbar" scrolled={scrolled} placeholder="Search products..." />
             <Nav.Link as={Link} to="/" className="gz-nav-link">Home</Nav.Link>
             <Nav.Link as={Link} to="/products" className="gz-nav-link">Shop All</Nav.Link>
             <Nav.Link as={Link} to="/about" className="gz-nav-link">About Us</Nav.Link>
@@ -551,6 +677,16 @@ const Navbar = () => {
                   </svg>
                 </button>
               </div>
+
+              <ProductSearch
+                variant="drawer"
+                placeholder="Search products..."
+                onSearch={(q) => {
+                  closeDrawer();
+                  if (q) navigate(`/products?search=${encodeURIComponent(q)}`);
+                  else navigate('/products');
+                }}
+              />
 
               <div className="gz-drawer-links">
                 {[
