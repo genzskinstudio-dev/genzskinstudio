@@ -21,7 +21,9 @@ dotenv.config();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-connectDB();
+if (process.env.NODE_ENV !== "production") {
+  connectDB();
+}
 
 const app = express();
 app.use(cors());
@@ -60,7 +62,5 @@ const seedAdmin = async () => {
 };
 seedAdmin();
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+
+export default app;
