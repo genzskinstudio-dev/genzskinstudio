@@ -21,9 +21,8 @@ dotenv.config();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-if (process.env.NODE_ENV !== "production") {
-  connectDB();
-}
+connectDB();
+
 
 const app = express();
 app.use(cors());
@@ -46,6 +45,10 @@ app.use('/api/return-policies', returnPolicyRoutes);
 // Create admin user if not exists
 const seedAdmin = async () => {
   try {
+    if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD) {
+      console.log('Admin credentials not set in environment variables, skipping seeding');
+      return;
+    }
     const adminExists = await User.findOne({ email: process.env.ADMIN_EMAIL });
     if (!adminExists) {
       await User.create({
