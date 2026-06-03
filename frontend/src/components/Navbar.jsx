@@ -128,7 +128,7 @@ const Navbar = () => {
           .gz-drawer-link {
             font-size: 0.92rem;
             letter-spacing: 0.07em;
-            padding: 4px 0;
+            padding: 8px 0;
           }
           .gz-drawer-links {
             gap: 12px;
@@ -139,7 +139,7 @@ const Navbar = () => {
             margin-bottom: 12px;
           }
           .gz-drawer-cat-item {
-            font-size: 1.02rem;
+            font-size: 0.92rem;
             font-weight: 600;
             padding: 8px 0;
             color: #333;
@@ -367,6 +367,8 @@ const Navbar = () => {
           display: flex;
           flex-direction: column;
           padding: 30px 24px;
+          overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
         }
         .gz-drawer-header {
           display: flex;
@@ -401,7 +403,7 @@ const Navbar = () => {
         }
         .gz-drawer-link {
           font-family: 'DM Sans', sans-serif;
-          font-size: 1.1rem;
+          font-size: 1rem;
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.1em;
@@ -410,7 +412,7 @@ const Navbar = () => {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: 6px 0;
+          padding: 8px 0;
           border-bottom: 1px solid #f5f5f5;
           transition: color 0.2s ease, padding-left 0.2s ease;
         }
@@ -432,14 +434,15 @@ const Navbar = () => {
           padding-right: 4px;
         }
         .gz-drawer-cat-item {
-          font-size: 0.85rem;
+          font-size: 1rem;
           font-weight: 500;
           color: #555;
           text-decoration: none !important;
-          padding: 4px 0;
+          padding: 8px 0;
           transition: color 0.2s ease, padding-left 0.2s ease;
           display: flex;
           align-items: center;
+          border-bottom: 1px solid #f5f5f5;
         }
         .gz-drawer-cat-item:hover { color: #0f0f0f; padding-left: 4px; }
         .gz-drawer-footer {
@@ -560,8 +563,8 @@ const Navbar = () => {
         }
 
         /* Push body down so content not hidden behind fixed navbar */
-        body { padding-top: 68px; }
-        @media (max-width: 992px) { body { padding-top: 62px; } }
+        body { padding-top: 85px; }
+        @media (max-width: 992px) { body { padding-top: 75px; } }
       `}</style>
 
       <BsNavbar className={`gz-nav py-3 ${scrolled ? 'scrolled' : 'top'}`}>
@@ -693,6 +696,7 @@ const Navbar = () => {
                   { to: '/', label: 'Home' },
                   { to: '/products', label: 'Shop All' },
                   { to: '/about', label: 'About Us' },
+                  { to: '/faq', label: 'FAQ' },
                   { to: '/track', label: 'Track Order' },
                 ].map(({ to, label }) => (
                   <Link key={to} to={to} className="gz-drawer-link" onClick={closeDrawer}>

@@ -1,4 +1,5 @@
 import Hero from '../models/Hero.js';
+import { uploadToCloudinary } from '../utils/cloudinary.js';
 
 // Get hero content (if none exists, returns default settings or empty object)
 export const getHero = async (req, res) => {
@@ -31,8 +32,7 @@ export const updateHero = async (req, res) => {
     hero.buttonText = buttonText !== undefined ? buttonText : hero.buttonText;
 
     if (req.file) {
-      // Store relative path like 'uploads/filename.png'
-      hero.bgImage = `uploads/${req.file.filename}`;
+      hero.bgImage = await uploadToCloudinary(req.file);
     }
 
     const updatedHero = await hero.save();

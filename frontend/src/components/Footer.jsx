@@ -62,21 +62,29 @@ const Footer = () => {
           line-height: 1.7;
           margin: 0;
         }
+        .subscribe-form-wrap {
+          flex: 1 1 280px;
+          min-width: 0;
+          max-width: 100%;
+          width: 100%;
+        }
         .subscribe-form {
           display: flex;
           background: #ffffff;
           border-radius: 10px;
           overflow: hidden;
-          min-width: 320px;
-          flex: 0 0 auto;
+          width: 100%;
+          max-width: 100%;
         }
         .subscribe-form input {
           border: none;
           outline: none;
-          padding: 14px 20px;
+          padding: 14px 16px;
           font-size: 0.85rem;
           color: #111;
           flex: 1;
+          min-width: 0;
+          width: 100%;
           font-family: 'DM Sans', sans-serif;
         }
         .subscribe-form input::placeholder { color: rgba(0,0,0,0.4); }
@@ -84,15 +92,24 @@ const Footer = () => {
           background: #111111;
           color: #ffffff;
           border: none;
-          padding: 14px 28px;
+          padding: 14px 20px;
           font-size: 0.85rem;
           font-weight: 600;
           cursor: pointer;
           font-family: 'DM Sans', sans-serif;
           letter-spacing: 0.03em;
           transition: background 0.2s;
+          flex-shrink: 0;
+          white-space: nowrap;
         }
         .subscribe-form button:hover { background: #333; }
+        .subscribe-status {
+          font-size: 0.8rem;
+          font-weight: 500;
+          margin: 8px 0 0;
+          padding: 0;
+          text-align: left;
+        }
 
         /* ── Footer Body ── */
         .footer-body-wrapper {
@@ -186,8 +203,32 @@ const Footer = () => {
         }
 
         @media (max-width: 768px) {
-          .footer-subscribe-banner { padding: 36px 28px; }
-          .subscribe-form { min-width: 100%; }
+          .footer-subscribe-banner {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 28px 20px;
+            gap: 20px;
+            overflow: hidden;
+          }
+          .subscribe-text h2 {
+            font-size: clamp(1.35rem, 6vw, 1.75rem);
+            line-height: 1.35;
+            letter-spacing: 0.01em;
+          }
+          .subscribe-text p { font-size: 0.82rem; max-width: 100%; }
+          .subscribe-form-wrap { flex: 1 1 auto; width: 100%; }
+          .subscribe-form {
+            flex-direction: column;
+            border-radius: 12px;
+          }
+          .subscribe-form input {
+            padding: 14px 16px;
+            text-align: left;
+          }
+          .subscribe-form button {
+            width: 100%;
+            padding: 14px 16px;
+          }
         }
       `}</style>
 
@@ -199,8 +240,8 @@ const Footer = () => {
               <h2>Subscribe for the daily<br />Updates</h2>
               <p>Stay ahead of the curve with the latest in clean skincare, drops, and tips curated for the new generation.</p>
             </div>
-            <form onSubmit={handleSubscribe} className="subscribe-form-container" style={{ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: '320px' }}>
-              <div className="subscribe-form" style={{ width: '100%' }}>
+            <form onSubmit={handleSubscribe} className="subscribe-form-wrap">
+              <div className="subscribe-form">
                 <input
                   type="email"
                   placeholder="Enter your email"
@@ -213,16 +254,12 @@ const Footer = () => {
                 </button>
               </div>
               {status.message && (
-                <div style={{
-                  color: status.type === 'success' ? '#81c784' : '#e57373',
-                  fontSize: '0.8rem',
-                  paddingLeft: '10px',
-                  fontWeight: 500,
-                  marginTop: '4px',
-                  textAlign: 'left'
-                }}>
+                <p
+                  className="subscribe-status"
+                  style={{ color: status.type === 'success' ? '#81c784' : '#e57373' }}
+                >
                   {status.message}
-                </div>
+                </p>
               )}
             </form>
           </div>
@@ -250,6 +287,7 @@ const Footer = () => {
                   <li><Link to="/track">Track Order</Link></li>
                   <li><a href="/#contact-section">Contact</a></li>
                   <li><Link to="/products">Shop All</Link></li>
+                  <li><Link to="/faq">FAQ</Link></li>
                 </ul>
               </Col>
 

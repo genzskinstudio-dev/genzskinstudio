@@ -589,14 +589,28 @@ const Home = () => {
         }
 
         /* ── HERO ── */
-        .hero-section { position:relative; min-height:100vh; display:flex; align-items:center; overflow:hidden; background:#000; }
+        .hero-section { position:relative; min-height:100vh; display:flex; align-items:center; overflow:hidden; background:#000; padding-top: 100px; padding-bottom: 40px; }
         .hero-bg { position:absolute; inset:0; background-position:center; background-size:cover; background-repeat:no-repeat; filter:grayscale(100%) contrast(1.1); opacity:0.35; transform:scale(1.05); animation:fadeIn 2s ease both; }
         .hero-grain { position:absolute; inset:0; opacity:0.04; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); pointer-events:none; }
         .hero-gradient { position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,0.3) 0%,rgba(0,0,0,0.1) 40%,rgba(0,0,0,0.8) 100%); }
         .hero-line { height:1px; background:linear-gradient(90deg,#fff,transparent); animation:lineGrow 1.5s cubic-bezier(0.16,1,0.3,1) 0.6s both; }
         .hero-tag { display:inline-block; border:1px solid rgba(255,255,255,0.2); padding:6px 16px; border-radius:100px; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.6); backdrop-filter:blur(4px); background:rgba(255,255,255,0.05); }
-        .hero-title { font-size:clamp(2.8rem,7vw,5.5rem); font-weight:800; line-height:0.95; letter-spacing:-0.03em; color:#fff; text-transform:uppercase; }
-        .hero-title .outline-text { -webkit-text-stroke:2px #fff; color:transparent; }
+        .hero-title {
+          font-family: 'Bebas Neue', 'Arial Narrow', Arial, sans-serif;
+          font-size: clamp(2.8rem, 7vw, 5.5rem);
+          font-weight: 400;
+          line-height: 1.08;
+          letter-spacing: 0.06em;
+          color: #fff;
+          text-transform: uppercase;
+          margin: 0;
+        }
+        .hero-title .outline-text {
+          -webkit-text-stroke: 2px #fff;
+          color: transparent;
+          display: block;
+        }
+        .hero-content-col { padding-right: 16px; }
         .hero-btn { display:inline-flex; align-items:center; gap:10px; padding:14px 32px; background:#fff; color:#000; border:none; border-radius:100px; font-weight:600; font-size:0.9rem; letter-spacing:0.02em; cursor:pointer; transition:all 0.4s cubic-bezier(0.16,1,0.3,1); position:relative; overflow:hidden; }
         .hero-btn::before { content:''; position:absolute; inset:0; background:#000; transform:translateX(-101%); transition:transform 0.4s cubic-bezier(0.16,1,0.3,1); }
         .hero-btn:hover::before { transform:translateX(0); }
@@ -611,8 +625,10 @@ const Home = () => {
           display: flex;
           align-items: center;
           gap: 0;
+          width: 100%;
           max-width: 420px;
           margin-top: 20px;
+          margin-bottom: 30px;
           background: rgba(255,255,255,0.1);
           border: 1px solid rgba(255,255,255,0.25);
           border-radius: 100px;
@@ -881,13 +897,54 @@ const Home = () => {
         body { background:#ffffff !important; color:#000; }
 
         @media (max-width:768px) {
-          .hero-section { min-height:25vh; padding:15px 0; }
-          .hero-title { font-size:1.5rem !important; line-height:1.1 !important; margin-bottom:6px !important; }
-          .hero-tag { font-size:0.55rem !important; padding:3px 8px !important; }
-          .hero-line { margin-top:6px !important; margin-bottom:6px !important; }
-          .hero-section p { font-size:0.75rem !important; line-height:1.4 !important; margin-top:6px !important; margin-bottom:8px !important; }
-          .hero-btn { padding:6px 14px !important; font-size:0.7rem !important; }
-          .hero-scroll-hint { display:none !important; }
+          .hero-section {
+            min-height: auto;
+            padding: 100px 0 44px;
+            align-items: center;
+          }
+          .hero-content-col { padding-left: 20px; padding-right: 20px; }
+          .hero-tag {
+            font-size: 0.62rem !important;
+            padding: 6px 12px !important;
+            letter-spacing: 0.16em !important;
+            margin-bottom: 4px;
+          }
+          .hero-line { margin-top: 12px !important; margin-bottom: 12px !important; }
+          .hero-title {
+            font-size: clamp(1.9rem, 9.5vw, 2.65rem) !important;
+            line-height: 1.18 !important;
+            letter-spacing: 0.08em !important;
+            margin-bottom: 14px !important;
+          }
+          .hero-title .outline-text {
+            -webkit-text-stroke: 1.5px #fff;
+            margin: 0.08em 0;
+          }
+          .hero-subtitle {
+            font-size: 0.82rem !important;
+            line-height: 1.55 !important;
+            margin-top: 0 !important;
+            margin-bottom: 16px !important;
+            padding-right: 8px;
+          }
+          .gz-hero-search {
+            max-width: 100%;
+            margin-top: 14px;
+            margin-bottom: 24px;
+            padding: 4px 4px 4px 14px;
+          }
+          .gz-hero-search-input {
+            font-size: 0.82rem !important;
+            padding: 8px 8px !important;
+          }
+          .gz-hero-search-btn {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+          }
+          .hero-cta-wrap { margin-top: 28px !important; }
+          .hero-btn { padding: 10px 20px !important; font-size: 0.78rem !important; }
+          .hero-scroll-hint { display: none !important; }
           .ref-card-grid { grid-template-columns:repeat(2,1fr); gap:12px; }
           .ref-card-img-wrap { height:140px; }
           .ref-sidebar { margin-bottom:20px; }
@@ -909,6 +966,12 @@ const Home = () => {
           .ref-filter-item .filter-arrow { display:none !important; }
         }
         @media (max-width:480px) {
+          .hero-title {
+            font-size: clamp(1.7rem, 10vw, 2.2rem) !important;
+            line-height: 1.22 !important;
+            letter-spacing: 0.06em !important;
+          }
+          .hero-tag { font-size: 0.58rem !important; }
           .ref-card-grid { grid-template-columns:repeat(2,1fr); gap:10px; }
           .ref-card-img-wrap { height:130px; padding:0; }
           .ref-card-name { font-size:0.8rem !important; }
@@ -924,20 +987,20 @@ const Home = () => {
         <div className="hero-gradient" />
         <Container className="position-relative" style={{ zIndex: 2 }}>
           <Row>
-            <Col lg={7}>
+            <Col lg={7} className="hero-content-col">
               <div className="hero-tag" style={{ animationDelay: '0.1s' }}>{heroData?.tagline || 'Est. 2025 — Skincare Reimagined'}</div>
               <div className="hero-line mt-4 mb-4" />
               <h1 className="hero-title" style={{ animationDelay: '0.3s' }}>
-                {heroData?.titleLine1 || 'GLOW UP'}<br />
-                <span className="outline-text">{heroData?.titleLine2Outline || 'WITH GENZ'}</span><br />
-                {heroData?.titleLine3 || 'SKIN STUDIO'}
+                <span className="d-block">{heroData?.titleLine1 || 'GLOW UP'}</span>
+                <span className="outline-text">{heroData?.titleLine2Outline || 'WITH GENZ'}</span>
+                <span className="d-block">{heroData?.titleLine3 || 'SKIN STUDIO'}</span>
               </h1>
               <div className="hero-line mt-4 mb-4" />
-              <p style={{ animationDelay: '0.6s', color: 'rgba(255,255,255,0.45)', maxWidth: '400px', fontSize: '1rem', lineHeight: 1.7 }}>
+              <p className="hero-subtitle" style={{ animationDelay: '0.6s', color: 'rgba(255,255,255,0.45)', maxWidth: '400px', fontSize: '1rem', lineHeight: 1.7 }}>
                 {heroData?.subtitle || 'Clean beauty curated for the next generation. No fluff. No toxins. Just results.'}
               </p>
-              <ProductSearch variant="hero" placeholder="Search serums, cleansers, moisturizers..." />
-              <div style={{ animationDelay: '0.8s', marginTop: '24px' }}>
+              <ProductSearch variant="hero" placeholder="Search products..." />
+              <div className="hero-cta-wrap" style={{ animationDelay: '0.8s', marginTop: '32px' }}>
                 <button className="hero-btn" onClick={() => document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth' })}>
                   <span>{heroData?.buttonText || 'Shop Now'}</span>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>

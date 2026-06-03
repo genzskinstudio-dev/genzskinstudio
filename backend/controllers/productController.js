@@ -1,5 +1,6 @@
 import Product from '../models/Product.js';
 import { sendProductReleaseCampaign } from './newsletterController.js';
+import { uploadToCloudinary } from '../utils/cloudinary.js';
 
 export const getProducts = async (req, res) => {
   try {
@@ -43,11 +44,13 @@ export const createProduct = async (req, res) => {
       whyYoullLoveIt, perfectFor, ingredients, howToUse      // new
     } = req.body;
     const uploadedFiles = req.files?.length ? req.files : (req.file ? [req.file] : []);
-    const images = uploadedFiles.map(file => `/uploads/${file.filename}`);
-    
-    if (images.length < 6) {
+    if (uploadedFiles.length < 6) {
       return res.status(400).json({ message: 'Please upload 6 product images' });
     }
+    
+    const images = await Promise.all(
+      uploadedFiles.map(file => uploadToCloudinary(file))
+    );
     
     const product = await Product.create({
       name,
@@ -109,8 +112,11 @@ export const updateProduct = async (req, res) => {
       if (uploadedFiles.length < 6) {
         return res.status(400).json({ message: 'Please upload 6 product images' });
       }
-      product.images = uploadedFiles.map(file => `/uploads/${file.filename}`);
-      product.image = product.images[0];
+      const images = await Promise.all(
+        uploadedFiles.map(file => uploadToCloudinary(file))
+      );
+      product.images = images;
+      product.image = images[0];
     }
     
     const updatedProduct = await product.save();

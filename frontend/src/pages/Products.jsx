@@ -166,21 +166,20 @@ const Products = () => {
         }
 
         /* ── STATS BAR ── */
-        .pp-stats {
-          display: flex;
-          justify-content: center;
+        .pp-stats-wrapper {
           border-bottom: 1px solid var(--rule);
           background: var(--surface);
           animation: fadeUp 0.5s 0.22s ease both;
-          overflow-x: auto;
+        }
+        .pp-stats {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
         }
         .pp-stat {
-          flex: 1;
-          min-width: 120px;
-          max-width: 200px;
           text-align: center;
           padding: 20px 16px;
           border-right: 1px solid var(--rule);
+          border-bottom: none;
           transition: background 0.2s;
         }
         .pp-stat:last-child { border-right: none; }
@@ -199,6 +198,25 @@ const Products = () => {
           text-transform: uppercase;
           color: var(--ink-faint);
           font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+          .pp-stats {
+            grid-template-columns: repeat(2, 1fr);
+          }
+          .pp-stat {
+            border-bottom: 1px solid var(--rule);
+          }
+          .pp-stat:nth-child(2n) {
+            border-right: none;
+          }
+          .pp-stat:nth-child(2n+1) {
+            border-right: 1px solid var(--rule);
+          }
+          .pp-stat:nth-child(3),
+          .pp-stat:nth-child(4) {
+            border-bottom: none;
+          }
         }
 
         /* ── FILTER ── */
@@ -560,18 +578,22 @@ const Products = () => {
         </div>
 
         {/* STATS BAR */}
-        <div className="pp-stats">
-          {[
-            { num: '100%', lbl: 'Clean Ingredients' },
-            { num: '48H',  lbl: 'Hydration Tested'  },
-            { num: '0',    lbl: 'Harmful Chemicals'  },
-            { num: 'PKR',  lbl: 'Local Pricing'      },
-          ].map((s, i) => (
-            <div className="pp-stat" key={i}>
-              <div className="pp-stat-num">{s.num}</div>
-              <div className="pp-stat-lbl">{s.lbl}</div>
+        <div className="pp-stats-wrapper">
+          <Container>
+            <div className="pp-stats">
+              {[
+                { num: '100%', lbl: 'Clean Ingredients' },
+                { num: '48H',  lbl: 'Hydration Tested'  },
+                { num: '0',    lbl: 'Harmful Chemicals'  },
+                { num: 'PKR',  lbl: 'Local Pricing'      },
+              ].map((s, i) => (
+                <div className="pp-stat" key={i}>
+                  <div className="pp-stat-num">{s.num}</div>
+                  <div className="pp-stat-lbl">{s.lbl}</div>
+                </div>
+              ))}
             </div>
-          ))}
+          </Container>
         </div>
 
         <Container>
