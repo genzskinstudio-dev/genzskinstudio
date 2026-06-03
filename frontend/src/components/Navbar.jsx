@@ -570,7 +570,7 @@ const Navbar = () => {
       <BsNavbar className={`gz-nav py-3 ${scrolled ? 'scrolled' : 'top'}`}>
         <Container>
           <BsNavbar.Brand as={Link} to="/" className="gz-brand">
-            <img src="/LOGO.jpg" alt="GenZ Studio" className="gz-logo" />
+            <img src="/logo.jpg" alt="GenZ Studio" className="gz-logo" />
           </BsNavbar.Brand>
 
           {/* Desktop Nav */}
@@ -672,7 +672,7 @@ const Navbar = () => {
             >
               <div className="gz-drawer-header">
                 <Link to="/" className="gz-drawer-brand d-flex align-items-center" onClick={closeDrawer}>
-                  <img src="/LOGO.jpg" alt="GenZ Studio" className="gz-logo-drawer" />
+                  <img src="/logo.jpg" alt="GenZ Studio" className="gz-logo-drawer" />
                 </Link>
                 <button className="gz-drawer-close" onClick={closeDrawer}>
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
