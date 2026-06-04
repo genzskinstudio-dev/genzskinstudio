@@ -67,7 +67,7 @@ const seedAdmin = async () => {
     console.error('Admin seed error:', error);
   }
 };
-seedAdmin();
+//seedAdmin();
 
 
 const PORT = process.env.PORT || 5000;
